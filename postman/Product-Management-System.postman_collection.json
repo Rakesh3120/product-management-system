@@ -1,0 +1,57 @@
+{
+  "info": {
+    "name": "Product Management System",
+    "_postman_id": "7a4d9c7e-0e5a-4c88-ae9d-1b2c3d4e5f60",
+    "description": "CRUD, category search, pagination, sorting and validation test requests.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key": "baseUrl", "value": "http://localhost:8080"},
+    {"key": "productId", "value": "1"}
+  ],
+  "item": [
+    {
+      "name": "Create Product",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\n  \"name\": \"Samsung Galaxy S25\",\n  \"description\": \"Flagship smartphone\",\n  \"price\": 75000.00,\n  \"quantity\": 10,\n  \"category\": \"Electronics\"\n}"},
+        "url": "{{baseUrl}}/api/products"
+      }
+    },
+    {
+      "name": "Get All - Pagination and Sorting",
+      "request": {"method": "GET", "url": "{{baseUrl}}/api/products?page=0&size=5&sortBy=price&direction=asc"}
+    },
+    {
+      "name": "Get Product By ID",
+      "request": {"method": "GET", "url": "{{baseUrl}}/api/products/{{productId}}"}
+    },
+    {
+      "name": "Update Product",
+      "request": {
+        "method": "PUT",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\n  \"name\": \"Samsung Galaxy S25 Updated\",\n  \"description\": \"Updated flagship smartphone\",\n  \"price\": 79999.00,\n  \"quantity\": 8,\n  \"category\": \"Electronics\"\n}"},
+        "url": "{{baseUrl}}/api/products/{{productId}}"
+      }
+    },
+    {
+      "name": "Search Category",
+      "request": {"method": "GET", "url": "{{baseUrl}}/api/products/category/Electronics?page=0&size=10"}
+    },
+    {
+      "name": "Delete Product",
+      "request": {"method": "DELETE", "url": "{{baseUrl}}/api/products/{{productId}}"}
+    },
+    {
+      "name": "Validation Error Example",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\n  \"name\": \"\",\n  \"description\": \"Invalid test\",\n  \"price\": -10,\n  \"quantity\": -1,\n  \"category\": \"\"\n}"},
+        "url": "{{baseUrl}}/api/products"
+      }
+    }
+  ]
+}
